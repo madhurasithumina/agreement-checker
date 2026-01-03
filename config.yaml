@@ -1,0 +1,86 @@
+# Statutory Rule Database Configuration
+statutory_rules:
+  data_source: "./data/merged_dataset.csv"
+  database_path: "./data/statutory_rules.db"
+  
+  # Legal domains mapping
+  domains:
+    - name: "Employment"
+      statutes:
+        - "Shop and Office Employees Act"
+        - "Industrial Disputes Act"
+        - "Maternity Benefits Ordinance"
+        - "Gratuity Act"
+        - "EPF Act"
+        - "ETF Act"
+    - name: "Rental"
+      statutes:
+        - "Rent Act"
+    - name: "Consumer"
+      statutes:
+        - "Consumer Affairs Authority Act"
+    - name: "Labor Rights"
+      statutes:
+        - "Women's Employment Regulations"
+        - "Child Labor Restrictions"
+
+# Compliance Classification
+compliance_levels:
+  green:
+    label: "COMPLIANT"
+    description: "Clause aligns with Sri Lankan law"
+    threshold: 0.70
+  yellow:
+    label: "AMBIGUOUS"
+    description: "Clause requires legal review"
+    threshold: 0.50
+  red:
+    label: "NON-COMPLIANT"
+    description: "Clause violates Sri Lankan law"
+    threshold: 0.75
+
+# Document Processing Pipeline
+document_processing:
+  ocr:
+    language: "eng"
+    dpi: 300
+    preprocessing:
+      - "denoise"
+      - "binarization"
+      - "deskew"
+  
+  clause_extraction:
+    min_length: 20
+    max_length: 1000
+    split_patterns:
+      - "\\n\\n"
+      - "\\d+\\.\\s+"
+      - "\\([a-z]\\)"
+      - "Article \\d+"
+      - "Clause \\d+"
+      - "Section \\d+"
+
+# NLI Engine Configuration
+nli_engine:
+  model_type: "transformer"
+  batch_size: 16
+  max_seq_length: 512
+  label_mapping:
+    ENTAILMENT: "compliant"
+    CONTRADICTION: "violation"
+    NEUTRAL: "ambiguous"
+
+# Report Generation
+report_settings:
+  format: "html"
+  include_sections:
+    - "executive_summary"
+    - "compliance_breakdown"
+    - "red_flags"
+    - "clause_analysis"
+    - "statutory_references"
+    - "recommendations"
+  export_formats:
+    - "html"
+    - "pdf"
+    - "json"
